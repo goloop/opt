@@ -1,4 +1,4 @@
-# opt — reference
+# opt - reference
 
 The full reference for the `opt` package: the mental model, the two entry
 points, the struct tags, the complete parsing rules, boolean switches, supported
@@ -33,7 +33,7 @@ Two categories of argument exist:
 
 - **Flags** change behaviour. They come in *long* (`--host`) and *short* (`-p`)
   forms, and carry a value or act as a switch.
-- **Values** are data — passed positionally (`5 10 15`) or as a flag's value
+- **Values** are data - passed positionally (`5 10 15`) or as a flag's value
   (`--host=localhost`).
 
 The parser follows POSIX/getopt conventions: short flags can be grouped
@@ -59,7 +59,7 @@ func UnmarshalArgs(obj any, args []string) error
 ```
 
 `Unmarshal` parses `os.Args` into the struct pointed to by `obj`.
-`UnmarshalArgs` does the same for an arbitrary slice — the first element is
+`UnmarshalArgs` does the same for an arbitrary slice - the first element is
 treated as the program path (like `os.Args[0]`), which makes it convenient for
 tests, sub-commands and REPLs:
 
@@ -69,7 +69,7 @@ err := opt.UnmarshalArgs(&cfg, []string{"app", "--host", "x", "-p", "80"})
 ```
 
 `Unmarshal` returns all parse errors joined with `errors.Join` (do not match on
-the error text). It can also panic on a *programming* mistake — see
+the error text). It can also panic on a *programming* mistake - see
 [Panic vs error](#panic-vs-error).
 
 ## Struct tags
@@ -84,7 +84,7 @@ the error text). It can also panic on a *programming* mistake — see
 
 When `opt` is omitted, the flag name is the field name converted to kebab-case
 (`UserName` → `--user-name`). `opt` and `alt` may not both be long or both be
-short — the pair must be one short and one long.
+short - the pair must be one short and one long.
 
 The only modifier currently supported is `required`: the option must appear on
 the command line, otherwise `Unmarshal` returns an error.
@@ -138,6 +138,11 @@ hyphens for word breaks (`--user-name`) and are **case-insensitive**
 `--host localhost` == `--host=localhost`. Multi-word values need quotes:
 `--user="Smith J."`.
 
+A token that begins with a dash is not taken as the value after a space, with
+two exceptions: a negative number (`--offset -5`) and a lone `-`, the usual
+name for the standard input or output (`--output -`, `-o -`). Any other value
+that begins with a dash is written with `=`: `--pattern=-x`.
+
 ### Short flags and grouping
 
 A short flag has one dash: `-p`. Names are latin letters only and are
@@ -145,14 +150,14 @@ A short flag has one dash: `-p`. Names are latin letters only and are
 `-p 8080` == `-p8080`.
 
 Short flags can be grouped: `-vdp8080` is `-v -d -p 8080`. Watch for accidental
-duplicates in a group — in `-vpv` the trailing `v` becomes the value of `-p`
+duplicates in a group - in `-vpv` the trailing `v` becomes the value of `-p`
 (i.e. `-v -p v`), because once a value-taking flag is seen the rest of the group
 is its value.
 
 ### Boolean switches
 
 A boolean flag is a switch. Writing `--verbose` (or `-v`) sets it to true and it
-**never** consumes the next token — exactly like a no-argument option in
+**never** consumes the next token - exactly like a no-argument option in
 `getopt`. Its absence leaves the default (false unless `def` says otherwise).
 
 To set false explicitly, use the `no-` prefix or the `=` form:
@@ -190,7 +195,7 @@ A flag mapped to a slice/array may be repeated, and its values accumulate:
 ```
 
 With a `sep`, a list may also be passed as one value (`-A23,25,27` with
-`sep:","`). Repeating a flag that is **not** a list is not an error — the last
+`sep:","`). Repeating a flag that is **not** a list is not an error - the last
 value wins.
 
 ## Generated help
@@ -218,12 +223,12 @@ generated even when parsing fails, so you can print it alongside an error.
 
 The two failure modes are deliberately different:
 
-- **Panic — a development problem.** The struct or tags are wrong: `obj` is not
+- **Panic - a development problem.** The struct or tags are wrong: `obj` is not
   a pointer to a struct; the `opt:"?"` field is not a `string`; the `opt:"[]"`
   field is not a list; a field has an unsupported struct/pointer type (other
   than `url.URL`/`*url.URL`). These cannot be fixed at runtime, so they panic.
 
-- **Error — a user problem.** The command line is invalid: an undeclared flag,
+- **Error - a user problem.** The command line is invalid: an undeclared flag,
   a value that doesn't fit the field type, an overflowing array, a number out of
   range, or a missing `required` option. These are returned so you can show help
   and exit gracefully:

@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.2] - 2026-12-29
+
+Take a lone "-" as the value of an option, so "-o -" works. Report a bad value once instead of repeating it for the fields that follow.
+
 ## [2.4.1] - 2026-10-18
 
 Preserve literal separators and reject negated non-boolean options.
@@ -64,7 +68,7 @@ changes are noted below.
   faster on small structs with fewer allocations; no API or behaviour change.
 - Cache the generated help text per type. The help text depends only on the
   struct definition, so a struct with a `opt:"?"` field no longer regenerates
-  it on every call — repeated parsing of such structs is ~3x faster with about
+  it on every call - repeated parsing of such structs is ~3x faster with about
   half the allocations.
 
 ## [2.0.0] - 2026-06-27

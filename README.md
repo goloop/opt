@@ -2,7 +2,7 @@
 
 # opt
 
-`opt` maps command-line arguments onto a Go struct — the same way
+`opt` maps command-line arguments onto a Go struct - the same way
 `encoding/json` maps JSON onto a struct. You describe the options with struct
 tags, call `Unmarshal`, and read the typed fields.
 
@@ -15,14 +15,14 @@ pointers/slices/arrays of those.
 
 ## Features
 
-- **Struct-tag driven** — `opt`, `alt`, `def`, `sep`, `help`, plus a `required`
+- **Struct-tag driven** - `opt`, `alt`, `def`, `sep`, `help`, plus a `required`
   modifier (`opt:"host,required"`).
-- **Long & short flags** — pair them via `opt`/`alt`; group short flags.
-- **Boolean switches** — `--verbose`, `--no-verbose`, `--verbose=false`.
-- **Positional arguments** — collect all with `opt:"[]"`, or pick one by index.
-- **Lists** — repeat a flag or split one value with `sep`.
-- **Auto-generated help** — capture it in an `opt:"?"` field.
-- **`UnmarshalArgs`** — parse an arbitrary argument slice (great for tests).
+- **Long & short flags** - pair them via `opt`/`alt`; group short flags.
+- **Boolean switches** - `--verbose`, `--no-verbose`, `--verbose=false`.
+- **Positional arguments** - collect all with `opt:"[]"`, or pick one by index.
+- **Lists** - repeat a flag or split one value with `sep`.
+- **Auto-generated help** - capture it in an `opt:"?"` field.
+- **`UnmarshalArgs`** - parse an arbitrary argument slice (great for tests).
 
 ## Installation
 
@@ -79,7 +79,7 @@ func main() {
 }
 ```
 
-All of these parse to the same result — flag order does not matter:
+All of these parse to the same result - flag order does not matter:
 
 ```shell
 ./app -H 0.0.0.0 --port=80 --no-verbose -U goloop.one -dc a.yaml,b.yaml 5 10 15
@@ -97,7 +97,7 @@ All of these parse to the same result — flag order does not matter:
 | `sep`  | delimiter that splits a list value |
 | `help` | short description shown in the generated help |
 
-See **[DOC.md](DOC.md)** for the complete parsing rules — grouping, boolean
+See **[DOC.md](DOC.md)** for the complete parsing rules - grouping, boolean
 switches, positional handling, duplicate flags, the panic-vs-error contract and
 recipes (Ukrainian: **[DOC.UK.md](DOC.UK.md)**).
 

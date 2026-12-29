@@ -31,10 +31,15 @@ func looksLikeNumber(s string) bool {
 // the following token, so "-v 5" keeps "5" as a positional argument. To set a
 // boolean explicitly use "--no-flag", "--flag=false" or "-f=false". For any
 // other option a token that looks like a flag is not a value, except for
-// negative numbers (-5, -3.14).
+// negative numbers (-5, -3.14) and a lone "-", the usual name for the
+// standard input or output ("-o -").
 func takeNextValue(next string, isBool bool) bool {
 	if isBool {
 		return false
+	}
+
+	if next == "-" {
+		return true
 	}
 
 	return !strings.HasPrefix(next, "-") || looksLikeNumber(next)

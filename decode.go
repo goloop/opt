@@ -133,6 +133,10 @@ func unmarshalOpt(obj any, args []string) []error {
 		// positional argument ("") must be kept, not discarded.
 		isEmptyList := !ok && !isPositional && len(value) == 1 && value[0] == ""
 
+		// Each field answers for itself: an error of the field before must
+		// not be reported again by a field that sets nothing.
+		var err error
+
 		// Set values of the desired type.
 		switch kind {
 		case reflect.Array:
